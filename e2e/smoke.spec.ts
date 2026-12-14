@@ -12,3 +12,19 @@ test("the root page loads at the base URL @smoke", async ({ page }) => {
   await gotoHydrated(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("the task list loads without the load error @smoke", async ({ page }) => {
+  await gotoHydrated(page, "/");
+  const region = page.getByRole("region", { name: "All tasks" });
+  await expect(region.getByText("Tasks could not be loaded. Please try again later.")).toHaveCount(0);
+  await expect(region.getByRole("list").or(region.getByText("No tasks yet"))).toBeVisible();
+});
+
+test("a created task shows in the list @smoke @writes", async ({ page }) => {
+  const title = `smoke-${crypto.randomUUID()}`;
+  await gotoHydrated(page, "/");
+  await page.getByLabel("Title").fill(title);
+  await page.getByRole("button", { name: "Add task" }).click();
+  await expect(page.getByRole("status")).toHaveText("Task added.");
+  await expect(page.getByRole("region", { name: "All tasks" }).getByRole("listitem").filter({ hasText: title })).toBeVisible();
+});
