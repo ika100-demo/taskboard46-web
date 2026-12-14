@@ -38,6 +38,7 @@ tasks:
     covers: [AC-001.3, AC-001.4, AC-001.5, AC-001.7]
     parallel_safe: true
     depends_on: [t3, t4]
+    done: true
   - id: t6
     title: Replace the start page with the task board
     files: [app/page.tsx, app/loading.tsx, tests/page.test.tsx, e2e/home.spec.ts, e2e/smoke.spec.ts]
