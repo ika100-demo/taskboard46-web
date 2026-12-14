@@ -24,12 +24,14 @@ tasks:
     covers: [AC-001.3, AC-001.4, AC-001.5, AC-001.7]
     parallel_safe: true
     depends_on: [t1, t2]
+    done: true
   - id: t4
     title: Add the TaskList component
     files: [app/_components/task-list.tsx, tests/task-list.test.tsx]
     covers: [AC-001.1, AC-001.2, AC-001.6]
     parallel_safe: true
     depends_on: [t1, t2]
+    done: true
   - id: t5
     title: Add the TaskBoard client component with the create form and wire the contract adapter
     files: [app/_components/task-board.tsx, app/globals.css, tests/task-board.test.tsx, tests/contract/adapter.ts]
