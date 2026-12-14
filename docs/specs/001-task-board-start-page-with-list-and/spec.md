@@ -1,7 +1,7 @@
 ---
 spec_id: 001-task-board-start-page-with-list-and
 title: Task board start page with list and create form
-status: building
+status: done
 priority: P1
 shape: web-nextjs
 parent: ika100-demo/taskboard46-gitops:001-persistent-tasks-in-postgres-and-task
@@ -149,3 +149,4 @@ Rendering is dynamic (no build-time caching of the task list).
 - 2026-12-14 created from the system plan, with its criteria (spec 147)
 - 2026-12-14 approved
 - 2026-12-14 building
+- 2026-12-14 done
