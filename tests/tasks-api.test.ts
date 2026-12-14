@@ -43,10 +43,13 @@ describe("listTasks (GET /tasks)", () => {
   });
 
   it("AC-001.6 passes a 5 second timeout signal and fails on timeout", async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
     fetchMock.mockRejectedValue(new DOMException("timed out", "TimeoutError"));
     await expect(listTasks()).resolves.toEqual({ ok: false });
     const init = fetchMock.mock.calls[0][1] as RequestInit;
+    expect(timeoutSpy).toHaveBeenCalledWith(5000);
     expect(init.signal).toBeInstanceOf(AbortSignal);
+    timeoutSpy.mockRestore();
     expect(init.cache).toBe("no-store");
   });
 
@@ -100,12 +103,15 @@ describe("createTask (POST /tasks)", () => {
   });
 
   it("AC-001.7 maps unreachable and timeout to failed", async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
     fetchMock.mockRejectedValueOnce(new TypeError("fetch failed"));
     await expect(createTask({ title: "T", due_date: null })).resolves.toEqual({ kind: "failed" });
     fetchMock.mockRejectedValueOnce(new DOMException("timed out", "TimeoutError"));
     await expect(createTask({ title: "T", due_date: null })).resolves.toEqual({ kind: "failed" });
     const init = fetchMock.mock.calls[1][1] as RequestInit;
+    expect(timeoutSpy).toHaveBeenCalledWith(5000);
     expect(init.signal).toBeInstanceOf(AbortSignal);
+    timeoutSpy.mockRestore();
   });
 
   it.each([
